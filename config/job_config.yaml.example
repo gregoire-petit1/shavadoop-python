@@ -1,0 +1,96 @@
+# Job Configuration for MapReduce Tasks
+
+# Job metadata
+job_id: "wordcount_20231201_001"
+job_type: "wordcount"  # wordcount, langdetect, or freq_sort
+
+# Input configuration
+input:
+  # Path to file containing list of splits
+  # Format: one file path per line
+  # Or: path,size (size in bytes)
+  manifest_file: "splits_manifest.txt"
+  
+  # Or direct list of files
+  # files:
+  #   - "/cal/commoncrawl/CC-MAIN-...-00000.warc.wet"
+  #   - "/cal/commoncrawl/CC-MAIN-...-00001.warc.wet"
+
+# Processing parameters
+processing:
+  # Hash algorithm for partitioning
+  hash_algorithm: "md5"  # md5, sha1, crc32
+  
+  # Shuffle batch size (number of keys per message)
+  shuffle_batch_size: 1000
+  
+  # Encoding for text files
+  encoding: "utf-8"
+
+# Output configuration
+output:
+  # Directory for results
+  output_dir: "./results/wordcount_20231201_001"
+  
+  # Save intermediate results
+  save_map_results: false
+  save_shuffle_results: false
+  
+  # Number of top results to save
+  top_n: 20
+  
+  # Output formats
+  formats:
+    - "json"
+    - "csv"
+
+# Amdahl experiment specific
+amdahl:
+  # Fixed number of splits for all runs
+  num_splits: 20
+  
+  # Worker configurations to test
+  worker_counts: [1, 3, 5, 7, 10, 12, 15, 17, 20, 22, 25]
+  
+  # Number of iterations per configuration
+  iterations: 3
+  
+  # Output file for results
+  results_csv: "results/amdahl_results.csv"
+
+# Second MapReduce (frequency sorting)
+frequency_sort:
+  # Input from first MapReduce
+  wordcount_results: "./results/wordcount_20231201_001"
+  
+  # Frequency bins (ranges)
+  bins:
+    - [1, 10]       # 1-10 occurrences
+    - [11, 100]     # 11-100 occurrences
+    - [101, 1000]   # 101-1000 occurrences
+    - [1001, 10000] # 1001-10000 occurrences
+    - [10001, null] # 10001+ occurrences (null = infinity)
+  
+  # Sorting within bins
+  sort_by: "frequency"  # frequency or alphabetical
+  sort_order: "descending"  # descending or ascending
+  
+  # Secondary sort (within same frequency)
+  secondary_sort: "alphabetical"
+  
+  # Output
+  output_dir: "./results/freq_sort_20231201_001"
+
+# Language detection specific
+langdetect:
+  # Minimum text length for detection
+  min_text_length: 20
+  
+  # Number of samples to detect per split
+  samples_per_split: 1000
+  
+  # Top N languages to report
+  top_n_languages: 10
+  
+  # Output
+  output_file: "./results/languages.json"

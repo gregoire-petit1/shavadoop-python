@@ -1,0 +1,78 @@
+# Cluster Configuration for Shavadoop
+
+# Master node configuration
+master:
+  host: "localhost"  # Or master hostname
+  port: 9000
+
+# Worker nodes
+# Format: hostname:control_port:shuffle_port
+# Or just hostname (will use defaults: 5000 and 10000)
+workers:
+  - "tp-1a201-01"
+  - "tp-1a201-02"
+  - "tp-1a201-03"
+  - "tp-1a201-04"
+  - "tp-1a201-05"
+  - "tp-1a201-06"
+  - "tp-1a201-07"
+  - "tp-1a201-08"
+  - "tp-1a201-09"
+  - "tp-1a201-10"
+
+# Or with explicit ports:
+# workers:
+#   - "tp-1a201-01:5000:10000"
+#   - "tp-1a201-02:5001:10001"
+
+# CommonCrawl data configuration
+data:
+  commoncrawl_base: "/cal/commoncrawl"
+  # List of splits to process
+  splits:
+    - "CC-MAIN-20231128074540-20231128104540-00000.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00001.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00002.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00003.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00004.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00005.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00006.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00007.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00008.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00009.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00010.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00011.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00012.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00013.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00014.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00015.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00016.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00017.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00018.warc.wet"
+    - "CC-MAIN-20231128074540-20231128104540-00019.warc.wet"
+
+# Job configuration
+job:
+  type: "wordcount"  # or "langdetect"
+  hash_algorithm: "md5"  # md5, sha1, or crc32
+  chunk_size_bytes: 67108864  # 64 MiB
+  
+# Output configuration
+output:
+  results_dir: "./results"
+  save_intermediate: false
+  top_n: 20  # Number of top results to return
+
+# SSH deployment
+deployment:
+  ssh_user: null  # Use current user if null
+  ssh_timeout: 30
+  max_ssh_per_minute: 5
+  remote_dir: "~/mapreduce"
+
+# Timeouts (seconds)
+timeouts:
+  worker_connect: 10
+  job_execution: 3600
+  shuffle: 600
+  phase_sync: 600

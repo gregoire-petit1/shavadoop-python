@@ -1,0 +1,16 @@
+# Core dependencies
+langdetect>=1.0.9
+
+# Data analysis and visualization
+pandas>=1.5.0
+matplotlib>=3.5.0
+numpy>=1.23.0
+scipy>=1.9.0
+jupyter>=1.0.0
+nbformat>=5.7.0
+
+# Configuration
+pyyaml>=6.0
+
+# Optional: SSH management (alternative to subprocess)
+# paramiko>=2.11.0
